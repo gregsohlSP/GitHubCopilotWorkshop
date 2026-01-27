@@ -7,8 +7,16 @@ from flask_cors import CORS
 import json
 import os
 import time
+import logging
 
 app = Flask(__name__)
+
+# Configure logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+)
+logger = logging.getLogger(__name__)
 
 # Enable CORS for frontend communication
 CORS(app, resources={
@@ -26,10 +34,12 @@ def load_json_file(filename):
         file_path = os.path.join(os.path.dirname(__file__), 'data', filename)
         with open(file_path, 'r') as file:
             return json.load(file)
-    except FileNotFoundError:
-        return None
-    except json.JSONDecodeError:
-        return None
+    except FileNotFoundError as e:
+        logger.error(f'File not found: {filename} at {file_path}')
+        raise FileNotFoundError(f'Data file not found: {filename}')
+    except json.JSONDecodeError as e:
+        logger.error(f'Invalid JSON format in file: {filename} - {str(e)}')
+        raise ValueError(f'Invalid JSON format in file: {filename}')
 
 # NBA Games data
 @app.route('/api/nba-results', methods=['GET'])
@@ -37,12 +47,15 @@ def get_nba_results():
     """Get NBA game results"""
     try:
         nba_games = load_json_file('nba-games.json')
-        if nba_games is None:
-            return jsonify({'error': 'Failed to load NBA data'}), 500
-        
         return jsonify({'result': nba_games}), 200
+    except FileNotFoundError as e:
+        logger.error(f'NBA data file not found: {str(e)}')
+        return jsonify({'error': 'NBA data file not found'}), 404
+    except ValueError as e:
+        logger.error(f'Invalid NBA data format: {str(e)}')
+        return jsonify({'error': 'Invalid NBA data format'}), 500
     except Exception as e:
-        print(f'Error serving NBA data: {e}')
+        logger.error(f'Error serving NBA data: {str(e)}')
         return jsonify({'error': 'Failed to load NBA data. Please try again later.'}), 500
 
 # Stadiums data
@@ -51,12 +64,15 @@ def get_stadiums():
     """Get NBA stadiums information"""
     try:
         stadiums = load_json_file('stadiums.json')
-        if stadiums is None:
-            return jsonify({'error': 'Failed to load stadiums data'}), 500
-        
         return jsonify(stadiums), 200
+    except FileNotFoundError as e:
+        logger.error(f'Stadiums data file not found: {str(e)}')
+        return jsonify({'error': 'Stadiums data file not found'}), 404
+    except ValueError as e:
+        logger.error(f'Invalid stadiums data format: {str(e)}')
+        return jsonify({'error': 'Invalid stadiums data format'}), 500
     except Exception as e:
-        print(f'Error serving stadiums data: {e}')
+        logger.error(f'Error serving stadiums data: {str(e)}')
         return jsonify({'error': 'Failed to load stadiums data. Please try again later.'}), 500
 
 # Player info data
@@ -83,7 +99,7 @@ def get_player_info():
         
         return jsonify(filtered_players), 200
     except Exception as e:
-        print(f'Error fetching player info: {e}')
+        logger.error(f'Error fetching player info: {str(e)}')
         return jsonify({'error': 'Failed to fetch player information'}), 500
 
 # Players API - Create player endpoint
@@ -125,7 +141,7 @@ def create_player():
         
         return jsonify(new_player), 201
     except Exception as e:
-        print(f'Error creating player: {e}')
+        logger.error(f'Error creating player: {str(e)}')
         return jsonify({'error': 'Failed to create player'}), 500
 
 # Coaches API
@@ -139,7 +155,7 @@ def get_coaches():
         
         return jsonify(coaches), 200
     except Exception as e:
-        print(f'Error serving coaches data: {e}')
+        logger.error(f'Error serving coaches data: {str(e)}')
         return jsonify({'error': 'Failed to load coaches data. Please try again later.'}), 500
 
 @app.route('/api/coaches/<int:coach_id>', methods=['GET'])
@@ -156,7 +172,7 @@ def get_coach(coach_id):
         
         return jsonify(coach), 200
     except Exception as e:
-        print(f'Error fetching coach: {e}')
+        logger.error(f'Error fetching coach: {str(e)}')
         return jsonify({'error': 'Failed to fetch coach'}), 500
 
 @app.route('/api/coaches', methods=['POST'])
@@ -188,7 +204,7 @@ def create_coach():
         
         return jsonify(new_coach), 201
     except Exception as e:
-        print(f'Error creating coach: {e}')
+        logger.error(f'Error creating coach: {str(e)}')
         return jsonify({'error': 'Failed to create coach'}), 500
 
 @app.route('/api/coaches/<int:coach_id>', methods=['PUT'])
@@ -218,7 +234,7 @@ def update_coach(coach_id):
         
         return jsonify(coach), 200
     except Exception as e:
-        print(f'Error updating coach: {e}')
+        logger.error(f'Error updating coach: {str(e)}')
         return jsonify({'error': 'Failed to update coach'}), 500
 
 @app.route('/api/coaches/<int:coach_id>', methods=['DELETE'])
@@ -242,7 +258,7 @@ def delete_coach(coach_id):
         
         return jsonify({'result': True}), 200
     except Exception as e:
-        print(f'Error deleting coach: {e}')
+        logger.error(f'Error deleting coach: {str(e)}')
         return jsonify({'error': 'Failed to delete coach'}), 500
 
 # Optimize endpoint - intentionally slow for demonstration
