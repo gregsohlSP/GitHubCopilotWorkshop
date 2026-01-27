@@ -42,6 +42,35 @@ def load_json_file(filename):
         raise ValueError(f'Invalid JSON format in file: {filename}')
 
 # NBA Games data
+"""
+API endpoint to retrieve NBA game results.
+
+This endpoint loads NBA game data from a JSON file and returns it to the client.
+It handles various error scenarios including missing files, invalid data formats,
+and general exceptions.
+
+Returns:
+    tuple: A tuple containing:
+        - JSON response with either:
+            - Success: {'result': list of NBA games data}
+            - Error: {'error': error message string}
+        - HTTP status code:
+            - 200: Success
+            - 404: NBA data file not found
+            - 500: Invalid data format or other server errors
+
+Raises:
+    FileNotFoundError: When the nba-games.json file cannot be found
+    ValueError: When the JSON data format is invalid
+    Exception: For any other unexpected errors during data loading
+
+Example:
+    Success response:
+        ({'result': [{'team1': 'Lakers', 'team2': 'Celtics', ...}]}, 200)
+    
+    Error response:
+        ({'error': 'NBA data file not found'}, 404)
+"""
 @app.route('/api/nba-results', methods=['GET'])
 def get_nba_results():
     """Get NBA game results"""
