@@ -339,24 +339,268 @@ GitHubCopilotWorkshop/
 - `chatmodes/` - Specialized AI assistant configurations
 - `skills/` - Agent skills for automated workflows
 
-## 🔧 Development Scripts
 
-### Frontend (Next.js)
+## 🚀 Getting Started
+
+### Prerequisites
+
+Before starting the workshop, ensure you have the following installed and configured:
+
+#### Required Software
+
+1. **GitHub Copilot License**
+   - Active GitHub Copilot subscription (paid tier, not the free version)
+   - [Subscribe to GitHub Copilot](https://github.com/features/copilot)
+
+2. **IDE Setup**
+   - Install and update **GitHub Copilot** extension in your IDE
+   - Install and update **GitHub Copilot Chat** extension
+   - Restart your IDE after installation
+
+3. **Authentication**
+   - Log in to GitHub Copilot in your IDE
+   - Verify code completions work (try typing a function)
+   - Verify chat works (open Copilot Chat and ask a question)
+
+4. **Frontend Runtime (Node.js)**
+   ```bash
+   # Install Node.js 18+ from https://nodejs.org/
+   # Verify installation:
+   node -v    # Should show v18.x or higher
+   npm -v     # Should show 8.x or higher
+   ```
+
+5. **Backend Runtime (Python)**
+   ```bash
+   # Install Python 3.8+ from https://www.python.org/downloads/
+   # Verify installation:
+   python --version  # Should show Python 3.8 or higher
+   pip --version     # Should show pip version
+   ```
+
+#### Optional for Advanced Features
+
+- **Docker** - For MCP server tasks and containerization
+- **GitHub Personal Access Token** - For GitHub MCP integration
+- **Azure DevOps PAT** - For Azure DevOps MCP (optional)
+
+### Installation & Setup
+
+Follow these steps to set up both frontend and backend services:
+
+#### Step 1: Clone the Repository
+
 ```bash
-npm run dev        # Start development server (port 3000)
-npm run build      # Build for production
-npm run start      # Start production server
-npm run lint       # Run ESLint
-npm run test       # Run Jest tests
-npm run test:watch # Run tests in watch mode
+git clone <repository-url>
+cd GitHubCopilotWorkshop
 ```
 
-### Backend (Flask)
+#### Step 2: Backend Setup (Python Flask)
+
 ```bash
-# From backend/ directory
-python app.py      # Start Flask server (port 8080)
-# Note: Activate virtual environment first
+# Navigate to backend directory
+cd backend
+
+# Create a virtual environment
+python -m venv venv
+
+# Activate the virtual environment
+# On Windows:
+venv\Scripts\activate
+
+# On macOS/Linux:
+source venv/bin/activate
+
+# Install Python dependencies
+pip install -r requirements.txt
+
+# Start the Flask server
+python app.py
 ```
+
+**Verify Backend:** Backend should be running at http://localhost:8080
+
+```bash
+# Test the health endpoint
+curl http://localhost:8080/api/health
+```
+
+Expected response:
+```json
+{
+  "status": "healthy",
+  "service": "NBA Backend API"
+}
+```
+
+#### Step 3: Frontend Setup (Next.js)
+
+**Open a new terminal** (keep the backend running) and run:
+
+```bash
+# From the project root directory
+cd frontend
+
+# Install Node.js dependencies
+npm install
+
+# Create environment configuration
+echo "NEXT_PUBLIC_API_URL=http://localhost:8080" > .env.local
+
+# Start the development server
+npm run dev
+```
+
+**Verify Frontend:** Frontend should be running at http://localhost:3000
+
+#### Step 4: Access the Application
+
+Open your browser and navigate to:
+- **Frontend:** [http://localhost:3000](http://localhost:3000)
+- **Backend API:** [http://localhost:8080/api/health](http://localhost:8080/api/health)
+
+You should see the NBA Companion welcome page with navigation to different features.
+
+## 🔧 Development Commands
+
+### Frontend Commands (from `frontend/` directory)
+
+```bash
+npm run dev          # Start development server (http://localhost:3000)
+npm run build        # Build for production
+npm run start        # Start production server
+npm run lint         # Run ESLint for code quality
+npm run test         # Run Jest tests
+npm run test:watch   # Run tests in watch mode
+```
+
+### Backend Commands (from `backend/` directory)
+
+```bash
+# Make sure virtual environment is activated first!
+python app.py        # Start Flask server (http://localhost:8080)
+
+# To deactivate virtual environment when done:
+deactivate
+```
+
+### Quick Development Workflow
+
+**Terminal 1 (Backend):**
+```bash
+cd backend
+source venv/bin/activate  # or venv\Scripts\activate on Windows
+python app.py
+```
+
+**Terminal 2 (Frontend):**
+```bash
+cd frontend
+npm run dev
+```
+
+Both services should be running simultaneously for the application to work properly.
+
+## 🎓 Workshop Learning Path
+
+This workshop is structured as a progressive learning journey. Complete tasks in order for the best learning experience:
+
+### Beginner Level
+- **Task 0:** Setup & Model Selection
+- **Task 1:** Core Copilot Basics (1.1 - 1.9)
+  - Repository exploration
+  - Technology research with @github
+  - Role prompting and custom instructions
+  - Code reviews and documentation
+  - Unit test generation
+  - Bug fixing and debugging
+  - Feature development
+  - Code optimization
+
+### Intermediate Level
+- **Task 2:** Advanced Copilot Features (2.1 - 2.3)
+  - Custom chat modes
+  - Prompt file management
+  - Chat rollback and editing
+
+### Advanced Level
+- **Task 3:** Copilot Agent Mode (3.1 - 3.2)
+  - Autonomous feature development
+  - Vision-based UI generation
+
+### Expert Level
+- **Task 4:** MCP Servers & Integration
+  - Model Context Protocol servers
+  - End-to-end testing with Playwright
+  - Agent skills development
+
+### Professional Tools
+- **Task 5:** GitHub Copilot Coding Agent
+- **Task 6:** Extension Management
+- **Task 7:** GitHub Copilot CLI
+- **Task 8:** Build Your Own MCP Server (Bonus)
+
+## ✨ Key Features of This Application
+
+### For Users
+- **🏀 NBA Scores** - View game results and statistics
+- **👥 Player Information** - Browse player profiles and stats
+- **🏟️ Stadium Details** - Explore NBA venues and facilities
+- **👨‍🏫 Coach Management** - Full CRUD operations for coaches
+
+### For Developers (Learning Features)
+- **⚡ Performance Optimization** - Practice code optimization techniques
+- **🐛 Error Handling** - Debug API communication issues
+- **🧪 Testing Examples** - Unit and integration test patterns
+- **🔒 Security Patterns** - API security and input validation
+- **📱 Responsive Design** - Mobile-first responsive layouts
+- **♿ Accessibility** - WCAG-compliant components
+
+## 🎯 Workshop Objectives Summary
+
+After completing this workshop, you'll be proficient in:
+
+### Core Copilot Skills
+✅ Using GitHub Copilot for intelligent code completion  
+✅ Leveraging Copilot Chat for coding assistance  
+✅ Generating unit tests automatically  
+✅ Creating comprehensive documentation  
+✅ Debugging and fixing errors with AI  
+✅ Code review and optimization  
+
+### Advanced Techniques
+✅ Custom instructions and role prompting  
+✅ Prompt template management  
+✅ Custom chat mode creation  
+✅ Agent mode for autonomous development  
+✅ Vision-based UI generation  
+
+### Professional Workflows
+✅ MCP server integration  
+✅ CLI-based development  
+✅ Automated testing with Playwright  
+✅ Security best practices  
+✅ Performance optimization  
+
+## 📚 Additional Resources
+
+### Official Documentation
+- [GitHub Copilot Documentation](https://docs.github.com/en/copilot)
+- [Next.js Documentation](https://nextjs.org/docs)
+- [Flask Documentation](https://flask.palletsprojects.com/)
+- [TypeScript Handbook](https://www.typescriptlang.org/docs/)
+- [Tailwind CSS Docs](https://tailwindcss.com/docs)
+
+### Workshop Resources
+- [Copilot Instructions](/.github/copilot-instructions.md) - Custom AI configuration
+- [Testing Strategy Prompt](/.github/prompts/testing-strategy.prompt.md) - Test generation guide
+- [API Security Prompt](/.github/prompts/api-security.prompt.md) - Security review checklist
+- [WebApp Testing Skill](/.github/skills/webapp-testing/SKILL.md) - Automated testing skill
+
+### Community Resources
+- [Awesome Copilot](https://github.com/github/awesome-copilot) - Curated resources
+- [shadcn/ui Components](https://ui.shadcn.com/) - UI component library
+- [React Query Docs](https://tanstack.com/query/latest) - Data fetching
 
 ---
 
@@ -1116,54 +1360,510 @@ Create a weather MCP server that provides weather alerts and forecasts using the
 4. **Experience Task 3** - Agent mode capabilities
 5. **Try Bonus Tasks 4-5** - For advanced workflows and integrations
 
-## 💡 Tips for Success
 
-- 🤖 **Experiment freely** - Try different prompts and approaches
-- 📝 **Read instructions carefully** - Each task builds on previous knowledge
-- 🔄 **Practice iteratively** - Use Copilot to refine and improve your code
-- 🗣️ **Ask Copilot questions** - It's your coding assistant and teacher
-- 🎯 **Focus on learning** - The goal is to understand Copilot's capabilities
+## 🧪 Testing Strategy
 
-## 🆘 Troubleshooting
+This workshop includes comprehensive testing examples following modern best practices.
 
-**Common Issues:**
+### Testing Framework
 
-### Backend Issues
-- **Port 8080 already in use**: Change the port in `backend/app.py` or kill the process using `lsof -ti:8080 | xargs kill -9`
-- **Python dependencies not found**: Ensure virtual environment is activated: `source venv/bin/activate` (macOS/Linux) or `venv\Scripts\activate` (Windows)
-- **CORS errors**: Verify the backend is running and CORS origins in `backend/app.py` match your frontend URL
+- **Jest** - JavaScript testing framework
+- **React Testing Library** - Component testing focused on user behavior
+- **MSW** - API mocking for integration tests
+- **Playwright MCP** - End-to-end testing automation
 
-### Frontend Issues
-- **Copilot not responding**: Check your authentication and license status
-- **API connection errors**: 
-  - Verify backend is running on port 8080
-  - Check `.env.local` has `NEXT_PUBLIC_API_URL=http://localhost:8080`
-  - Test backend directly: `curl http://localhost:8080/api/health`
-- **Build errors**: Run `npm install` to ensure all dependencies are installed
-- **Port 3000 conflicts**: Try using a different port with `npm run dev -- -p 3001`
+### Test Categories
 
-### Network Issues
-- **Google Fonts errors during build**: This is expected in restricted networks. The app will still work in development mode with `npm run dev`
-- **External API failures**: Some workshop features may require internet access
+#### 1. Unit Tests
+Test individual functions and utilities in isolation:
+```javascript
+// Example: frontend/src/util/calculator.test.js
+describe('Calculator Functions', () => {
+  test('should add two numbers correctly', () => {
+    expect(add(2, 3)).toBe(5);
+  });
+});
+```
 
-**Getting Help:**
-- Use GitHub Copilot Chat to debug issues
-- Check the console for error messages
-- Refer to task-specific troubleshooting in each section
-- Review `backend/README.md` for backend-specific help
+#### 2. Component Tests
+Test React component behavior from the user's perspective:
+```javascript
+// Example: frontend/__tests__/Home.test.tsx
+describe('Home Component', () => {
+  test('should render welcome message', () => {
+    render(<Home />);
+    expect(screen.getByText(/Welcome/i)).toBeInTheDocument();
+  });
+});
+```
+
+#### 3. Integration Tests
+Test multiple components working together:
+```javascript
+describe('Player List Integration', () => {
+  test('should fetch and display players', async () => {
+    render(<PlayerList />);
+    await waitFor(() => {
+      expect(screen.getByText('LeBron James')).toBeInTheDocument();
+    });
+  });
+});
+```
+
+#### 4. End-to-End Tests
+Test complete user flows using Playwright MCP:
+```
+Test user flow:
+1. Navigate to http://localhost:3000
+2. Click "NBA Scores"
+3. Verify scores display
+4. Take screenshots
+```
+
+### Testing Best Practices
+
+✅ **Test Behavior, Not Implementation** - Focus on what users see and do  
+✅ **Use Descriptive Test Names** - Clearly state what is being tested  
+✅ **Test Both Success and Error Cases** - Include edge cases  
+✅ **Mock External Dependencies** - Use MSW for API mocking  
+✅ **Test Accessibility** - Verify ARIA labels and keyboard navigation  
+✅ **Keep Tests Focused** - One assertion concept per test  
+
+### Running Tests
+
+```bash
+# Run all tests
+npm test
+
+# Run tests in watch mode
+npm run test:watch
+
+# Run specific test file
+npm test src/util/calculator.test.js
+
+# Run tests with coverage
+npm test -- --coverage
+```
+
+### Test Coverage Goals
+
+- **Unit Tests:** 80%+ coverage for utility functions
+- **Component Tests:** Cover all interactive components
+- **Integration Tests:** Test critical user paths
+- **E2E Tests:** Verify complete workflows
+
+Learn more in [Testing Strategy Prompt](/.github/prompts/testing-strategy.prompt.md)
+
+## 🔒 Security Best Practices
+
+This workshop demonstrates enterprise-grade security patterns for full-stack applications.
+
+### Backend Security (Flask)
+
+#### 1. Authentication & Authorization
+```python
+@app.route('/api/players', methods=['POST'])
+@require_api_key  # API key validation
+def create_player():
+    # Protected endpoint
+```
+
+#### 2. Input Validation & Sanitization
+```python
+@validate_json_input(required_fields=['name', 'team'])
+def create_player():
+    data = request.sanitized_json  # Sanitized input
+```
+
+#### 3. Rate Limiting
+```python
+@limiter.limit("30 per minute")  # Prevent abuse
+def get_nba_results():
+    # Rate-limited endpoint
+```
+
+#### 4. Security Headers
+```python
+@app.after_request
+def add_security_headers(response):
+    response.headers['X-Content-Type-Options'] = 'nosniff'
+    response.headers['X-Frame-Options'] = 'DENY'
+    # ... additional headers
+```
+
+#### 5. Comprehensive Logging
+```python
+logger.info(f'Player created by {request.remote_addr}')
+security_logger.warning(f'Invalid API key from {request.remote_addr}')
+```
+
+### Frontend Security
+
+#### 1. Environment Variables
+```typescript
+// Use environment variables for sensitive data
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080';
+```
+
+#### 2. Input Validation
+```typescript
+// Use Zod for schema validation
+const playerSchema = z.object({
+  name: z.string().min(1),
+  team: z.string().min(1),
+  position: z.string()
+});
+```
+
+#### 3. Error Handling
+```typescript
+// Never expose sensitive error details to users
+catch (error) {
+  setError('Failed to load data. Please try again.');
+  console.error('Detailed error:', error); // Log for debugging
+}
+```
+
+### Security Checklist
+
+✅ **Authentication** - API keys for protected endpoints  
+✅ **Input Validation** - Sanitize all user inputs  
+✅ **Rate Limiting** - Prevent DoS attacks  
+✅ **CORS Configuration** - Restrict allowed origins  
+✅ **Security Headers** - XSS, clickjacking protection  
+✅ **Logging** - Monitor security events  
+✅ **Error Handling** - Don't expose sensitive information  
+✅ **HTTPS** - Use SSL in production  
+
+Learn more in [API Security Prompt](/.github/prompts/api-security.prompt.md)
+
+## 🎨 Coding Standards
+
+This project follows industry-standard coding conventions and best practices.
+
+### TypeScript/React Standards (Frontend)
+
+#### Code Style
+- Use **single quotes** for strings
+- Use **semicolons** at statement ends
+- Prefer **arrow functions** for components
+- Use **const** over let when possible
+- Follow **React Hooks rules**
+
+#### Component Structure
+```typescript
+// 1. Imports
+import { useState, useEffect } from 'react';
+import { Card } from '@/components/ui/card';
+
+// 2. Type definitions
+interface PlayerProps {
+  id: number;
+  name: string;
+}
+
+// 3. Component definition
+export default function Player({ id, name }: PlayerProps) {
+  // Hooks first
+  const [data, setData] = useState(null);
+  
+  useEffect(() => {
+    // Side effects
+  }, []);
+  
+  // Early returns for loading/error states
+  if (!data) return <div>Loading...</div>;
+  
+  // Main render
+  return <Card>...</Card>;
+}
+```
+
+#### Naming Conventions
+- **Components:** PascalCase (`PlayerCard.tsx`)
+- **Files:** kebab-case (`player-card.tsx`)
+- **Variables:** camelCase (`playerData`)
+- **Constants:** UPPER_SNAKE_CASE (`API_URL`)
+- **Types:** PascalCase (`PlayerData`)
+
+### Python Standards (Backend)
+
+#### Follow PEP 8
+- Use **4 spaces** for indentation
+- **snake_case** for functions and variables
+- **PascalCase** for classes
+- Maximum line length: **100 characters**
+- Use **type hints** for function signatures
+
+#### Function Structure
+```python
+def create_player(data: Dict[str, Any]) -> Dict[str, Any]:
+    """
+    Create a new player in the database.
+    
+    Args:
+        data: Player information dictionary
+        
+    Returns:
+        Created player with generated ID
+        
+    Raises:
+        ValueError: If required fields are missing
+    """
+    # Validate input
+    if not data.get('name'):
+        raise ValueError('Name is required')
+    
+    # Process data
+    new_player = {
+        'id': generate_id(),
+        'name': data['name']
+    }
+    
+    # Return result
+    return new_player
+```
+
+### General Best Practices
+
+✅ **Single Responsibility** - One function, one purpose  
+✅ **DRY Principle** - Don't Repeat Yourself  
+✅ **Meaningful Names** - Clear, descriptive variable names  
+✅ **Comments** - Explain "why", not "what"  
+✅ **Error Handling** - Always handle potential errors  
+✅ **Type Safety** - Use TypeScript types and Python type hints  
+✅ **Consistent Formatting** - Use linters and formatters  
 
 ## 🤝 Contributing
 
-This workshop is designed for learning GitHub Copilot. Feel free to:
-- Experiment with the code
-- Try different Copilot approaches
-- Share your learning experiences
-- Suggest improvements to the workshop content
+This workshop is designed for learning GitHub Copilot. Contributions are welcome!
+
+### How to Contribute
+
+1. **Fork the repository**
+2. **Create a feature branch** (`git checkout -b feature/amazing-feature`)
+3. **Make your changes** using GitHub Copilot
+4. **Test your changes** thoroughly
+5. **Commit with descriptive messages** (`git commit -m 'Add amazing feature'`)
+6. **Push to your branch** (`git push origin feature/amazing-feature`)
+7. **Open a Pull Request**
+
+### Contribution Guidelines
+
+- Follow the existing code style and standards
+- Add tests for new features
+- Update documentation as needed
+- Use GitHub Copilot for code generation
+- Include comments explaining complex logic
+- Ensure all tests pass before submitting
+
+### Areas for Contribution
+
+- Additional workshop tasks and exercises
+- New custom chat modes
+- Additional prompt templates
+- Bug fixes and improvements
+- Documentation enhancements
+- New MCP server integrations
+- Additional test coverage
+
+## 🆘 Troubleshooting
+
+### Common Issues and Solutions
+
+#### Backend Issues
+
+**Problem:** Port 8080 already in use
+```bash
+# Solution: Kill the process or change port
+# Windows:
+netstat -ano | findstr :8080
+taskkill /PID <PID> /F
+
+# macOS/Linux:
+lsof -ti:8080 | xargs kill -9
+
+# Or change port in app.py:
+app.run(debug=True, host='0.0.0.0', port=8081)
+```
+
+**Problem:** Python dependencies not found
+```bash
+# Solution: Ensure virtual environment is activated
+# You should see (venv) in your terminal prompt
+
+# If not activated:
+# Windows:
+venv\Scripts\activate
+
+# macOS/Linux:
+source venv/bin/activate
+
+# Then reinstall:
+pip install -r requirements.txt
+```
+
+**Problem:** CORS errors in browser
+```python
+# Solution: Verify CORS origins in backend/app.py
+CORS(app, resources={
+    r"/api/*": {
+        "origins": ["http://localhost:3000", "http://127.0.0.1:3000"],
+        # Add your frontend URL here
+    }
+})
+```
+
+#### Frontend Issues
+
+**Problem:** API connection errors
+```bash
+# 1. Verify backend is running:
+curl http://localhost:8080/api/health
+
+# 2. Check .env.local exists with:
+NEXT_PUBLIC_API_URL=http://localhost:8080
+
+# 3. Restart frontend server:
+npm run dev
+```
+
+**Problem:** Build errors or missing dependencies
+```bash
+# Solution: Clean install
+rm -rf node_modules
+rm package-lock.json
+npm install
+```
+
+**Problem:** Port 3000 already in use
+```bash
+# Solution: Use different port
+npm run dev -- -p 3001
+
+# Or kill process:
+# Windows:
+netstat -ano | findstr :3000
+taskkill /PID <PID> /F
+
+# macOS/Linux:
+lsof -ti:3000 | xargs kill -9
+```
+
+#### GitHub Copilot Issues
+
+**Problem:** Copilot not responding
+- Verify GitHub Copilot license is active
+- Check authentication status in IDE
+- Try signing out and back in
+- Restart your IDE
+
+**Problem:** Custom instructions not working
+- Ensure `.github/copilot-instructions.md` exists
+- Check file is in project root `.github/` folder
+- Restart IDE after creating the file
+
+**Problem:** Agent mode not available
+- Update to latest IDE version
+- Check Copilot extension is up to date
+- Verify you're using a supported IDE (VS Code 1.103+)
+
+#### Network Issues
+
+**Problem:** Google Fonts errors during build
+```
+# This is expected in restricted networks
+# Solution: Use development mode instead
+npm run dev  # Works without external fonts
+```
+
+**Problem:** External API failures
+- Some workshop features require internet access
+- Check your network connection
+- Verify firewall settings allow localhost connections
+
+### Getting Additional Help
+
+- 💬 Use GitHub Copilot Chat to debug issues
+- 📝 Check console logs for detailed error messages
+- 📖 Review task-specific troubleshooting in workshop sections
+- 🔍 Search error messages with `@github` in Copilot Chat
+- 📚 Refer to [backend/README.md](/backend/README.md) for backend help
+
+### Debug Mode
+
+Enable verbose logging for troubleshooting:
+
+**Backend:**
+```python
+# In backend/app.py, logging is already configured
+# Check app_security.log and security_events.log for details
+```
+
+**Frontend:**
+```bash
+# Run with debug output
+DEBUG=* npm run dev
+```
+
+## 💡 Tips for Workshop Success
+
+### Effective Learning Strategies
+
+✅ **Start Simple** - Complete Task 0 and Task 1 before advancing  
+✅ **Experiment Freely** - Try different prompts and approaches  
+✅ **Read Instructions** - Each task builds on previous knowledge  
+✅ **Practice Iteratively** - Use Copilot to refine your code  
+✅ **Ask Questions** - Copilot is your coding assistant and teacher  
+✅ **Take Notes** - Document what works well for you  
+✅ **Share Learning** - Discuss discoveries with other participants  
+
+### Maximizing GitHub Copilot
+
+🎯 **Be Specific** - Clear prompts get better results  
+🎯 **Provide Context** - Attach relevant files to chat  
+🎯 **Iterate** - Refine prompts based on results  
+🎯 **Use Chat Features** - Try `/explain`, `/fix`, `/tests`, `/doc`  
+🎯 **Leverage Agent Mode** - For complex multi-step tasks  
+🎯 **Custom Instructions** - Define your coding standards  
+🎯 **Prompt Templates** - Use reusable prompts from `.github/prompts/`  
+
+### Workshop Time Management
+
+- ⏰ **Task 0-1:** 2-3 hours (fundamentals)
+- ⏰ **Task 2:** 1-2 hours (intermediate)
+- ⏰ **Task 3:** 1-2 hours (agent mode)
+- ⏰ **Task 4-8:** 2-3 hours (advanced/bonus)
+
+**Total Workshop:** 6-10 hours depending on depth and pace
 
 ## 📄 License
 
-This project is for educational purposes as part of the GitHub Copilot workshop.
+This project is provided for **educational purposes** as part of the GitHub Copilot Workshop.
+
+### Usage Terms
+
+- ✅ Use for learning and education
+- ✅ Modify and experiment with code
+- ✅ Share knowledge and experiences
+- ✅ Use as template for similar workshops
+
+### Workshop Materials
+
+All workshop materials, including documentation, prompts, and code examples, are designed to help developers learn GitHub Copilot effectively. Feel free to adapt these materials for your own learning or training purposes.
 
 ---
 
-**Ready to begin?** Start with [Task 0](#task-0---setup--model-selection) and begin your GitHub Copilot journey! 🚀
+<div align="center">
+
+## 🚀 Ready to Start?
+
+Begin your GitHub Copilot journey with **[Task 0: Setup & Model Selection](#task-0---setup--model-selection)**
+
+**Happy Coding with AI! 🤖💻**
+
+---
+
+Made with ❤️ for developers learning GitHub Copilot
+
+</div>
