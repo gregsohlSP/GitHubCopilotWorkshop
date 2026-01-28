@@ -2,17 +2,58 @@
 
 ![Workshop Welcome Page](image/welcome-page.png)
 
-Welcome to the comprehensive GitHub Copilot Workshop! This hands-on workshop will teach you to leverage AI-powered development through a real NBA sports application built with **Next.js 14 (Frontend)** and **Python Flask (Backend)**.
+<div align="center">
 
-❗**Note**: No mastery of JavaScript, Python, or Next.js is needed - AI will generate most of the code for you in this exercise. Even if you are not very familiar, it's a great opportunity to leverage AI to quickly learn popular frameworks.
+[![Next.js](https://img.shields.io/badge/Next.js-14.2.14-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
+[![Flask](https://img.shields.io/badge/Flask-3.0.0-blue?style=for-the-badge&logo=flask)](https://flask.palletsprojects.com/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
+[![Python](https://img.shields.io/badge/Python-3.8+-yellow?style=for-the-badge&logo=python)](https://www.python.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4.1-38bdf8?style=for-the-badge&logo=tailwind-css)](https://tailwindcss.com/)
 
-## 🎯 Workshop Objectives
+</div>
 
-By the end of this workshop, you'll master:
-- **Core Copilot Features**: Chat interactions, completions, and role prompting
-- **Advanced Workflows**: Agent mode, Vision capabilities, and code optimization
-- **Specialized Integration**: MCP servers and automated workflows
-- **Best Practices**: Error handling, testing, and documentation with AI assistance
+---
+
+## 📖 Overview
+
+Welcome to the comprehensive **GitHub Copilot Workshop**! This hands-on, interactive workshop teaches you to harness the power of AI-assisted development through a real-world NBA sports application built with modern full-stack technologies.
+
+> **Note for Beginners:** No prior mastery of JavaScript, Python, TypeScript, or Next.js is required! AI will generate most of the code for you, making this an excellent opportunity to leverage AI to quickly learn popular frameworks and development patterns.
+
+### What You'll Build
+
+**GitHub Copilot NBA Companion** - A full-featured sports application showcasing:
+- 📊 **Live NBA Results** - Real-time game scores and statistics
+- 🏀 **Player Database** - Comprehensive player profiles and stats
+- 🏟️ **Stadium Information** - NBA venues and facility details
+- 👨‍🏫 **Coach Management** - Complete CRUD operations for NBA coaches
+- ⚡ **Performance Features** - Code optimization examples and best practices
+- 🔧 **Error Handling** - Real-world debugging and resolution scenarios
+
+## 🎯 Learning Objectives
+
+By completing this workshop, you will master:
+
+### Core Copilot Capabilities
+- **Intelligent Code Completion** - Context-aware suggestions and auto-completion
+- **Chat Interactions** - Natural language conversations for coding assistance
+- **Code Reviews** - AI-powered code analysis and improvement suggestions
+- **Documentation Generation** - Automated comments and documentation
+- **Test Creation** - Automated unit test generation
+
+### Advanced Features
+- **Agent Mode** - Autonomous multi-step task execution
+- **Vision Capabilities** - Design-to-code image analysis
+- **Custom Instructions** - Personalized AI behavior for your team
+- **Chat Modes** - Specialized AI assistants for specific tasks
+- **Prompt Management** - Reusable prompt templates and patterns
+
+### Professional Workflows
+- **MCP Servers** - Model Context Protocol integration
+- **Code Optimization** - Performance improvements and refactoring
+- **Testing Strategies** - Comprehensive test coverage
+- **Security Best Practices** - API security and input validation
+- **CLI Integration** - Terminal-based AI assistance
 
 ## 📋 Prerequisites
 
@@ -89,89 +130,214 @@ This section provides a quick overview. For detailed setup, see Task 0.
 - ⚡ **Performance Optimization**: Examples for code optimization exercises
 - 🔧 **Error Handling**: Debugging and error resolution practice
 
+
 ## 🏗️ Architecture
 
-This application follows a **microservices architecture** with separated frontend and backend:
+This application follows a **modern microservices architecture** with clear separation between frontend and backend services:
 
-### Backend (Python Flask)
-- **Port**: 8080
-- **Purpose**: RESTful API service providing all data endpoints
-- **Key Features**:
-  - CORS-enabled for frontend communication
-  - JSON-based data storage
-  - Comprehensive error handling
-  - Health check endpoint
+```
+┌─────────────────────────────────────────────────────────────┐
+│                    Browser (localhost:3000)                  │
+│                                                              │
+│  ┌────────────────────────────────────────────────────┐   │
+│  │         Next.js 14 Frontend (TypeScript)           │   │
+│  │  • Server-Side Rendering (SSR)                      │   │
+│  │  • React Server & Client Components                 │   │
+│  │  • Tailwind CSS + shadcn/ui                        │   │
+│  │  • React Query for State Management                │   │
+│  └───────────────────┬────────────────────────────────┘   │
+└────────────────────────┼──────────────────────────────────┘
+                         │
+                    HTTP/REST API
+                    (JSON Responses)
+                         │
+┌────────────────────────┼──────────────────────────────────┐
+│  ┌───────────────────▼────────────────────────────────┐  │
+│  │        Flask Backend API (Python 3.8+)             │  │
+│  │  • RESTful Endpoints                               │  │
+│  │  • CORS-Enabled                                     │  │
+│  │  • Comprehensive Error Handling                    │  │
+│  │  • Type Hints & PEP 8 Compliance                   │  │
+│  └───────────────────┬────────────────────────────────┘  │
+│                      │                                     │
+│  ┌───────────────────▼────────────────────────────────┐  │
+│  │           JSON Data Storage Layer                   │  │
+│  │  • nba-games.json    • player-info.json            │  │
+│  │  • stadiums.json     • coaches.json                │  │
+│  └────────────────────────────────────────────────────┘  │
+│              Backend Server (localhost:8080)             │
+└──────────────────────────────────────────────────────────┘
+```
 
 ### Frontend (Next.js 14)
-- **Port**: 3000
-- **Purpose**: User interface and client-side logic
-- **Key Features**:
-  - Server-side rendering (SSR)
-  - TypeScript for type safety
-  - Responsive design with Tailwind CSS
-  - Component library (shadcn/ui)
+- **Port:** 3000
+- **Purpose:** User interface and client-side interactions
+- **Key Features:**
+  - App Router with file-based routing
+  - Server and Client Components for optimal performance
+  - Type-safe API integration with TypeScript
+  - Responsive design system
+  - Loading states and error boundaries
+
+### Backend (Flask API)
+- **Port:** 8080
+- **Purpose:** RESTful API providing data endpoints
+- **Key Features:**
+  - JSON-based data persistence
+  - CORS configuration for frontend communication
+  - Comprehensive logging and error handling
+  - Health check monitoring
+  - Input validation and sanitization
 
 ### Communication Flow
-```
-Browser (localhost:3000)
-    ↓ HTTP Requests
-Next.js Frontend
-    ↓ API Calls (fetch)
-Flask Backend (localhost:8080)
-    ↓ JSON Response
-Frontend renders data
-```
+1. User interacts with Next.js frontend (localhost:3000)
+2. Frontend makes HTTP requests to Flask backend API
+3. Backend processes requests and queries JSON data files
+4. Backend returns JSON responses with proper error handling
+5. Frontend renders data with loading and error states
 
 ## 🛠️ Technology Stack
 
-### Frontend
-- **Framework**: Next.js 14 with App Router
-- **Language**: TypeScript for type safety
-- **Styling**: Tailwind CSS with shadcn/ui components
-- **Testing**: Jest and React Testing Library
-- **State Management**: React Query (TanStack Query)
+### Frontend Technologies
 
-### Backend
-- **Framework**: Python Flask 3.0.0
-- **CORS**: Flask-CORS for cross-origin requests
-- **Data Storage**: JSON files (for workshop purposes)
-- **API Design**: RESTful API endpoints
+| Technology | Version | Purpose |
+|------------|---------|---------|
+| **Next.js** | 14.2.14 | React framework with App Router for SSR |
+| **React** | 18.x | UI library for building components |
+| **TypeScript** | 5.x | Type-safe JavaScript superset |
+| **Tailwind CSS** | 3.4.1 | Utility-first CSS framework |
+| **shadcn/ui** | Latest | High-quality React component library |
+| **TanStack Query** | 5.59.16 | Async state management for data fetching |
+| **React Hook Form** | 7.53.1 | Performant form validation |
+| **Zod** | 3.23.8 | TypeScript-first schema validation |
+| **Lucide React** | 0.453.0 | Beautiful icon library |
+
+**Testing & Development:**
+- Jest 29.7.0 - JavaScript testing framework
+- React Testing Library 16.0.1 - Component testing utilities
+- MSW 2.6.0 - API mocking for tests
+- ESLint - Code quality and style enforcement
+
+### Backend Technologies
+
+| Technology | Version | Purpose |
+|------------|---------|---------|
+| **Python** | 3.8+ | Backend programming language |
+| **Flask** | 3.0.0 | Lightweight web framework |
+| **Flask-CORS** | 4.0.0 | Cross-Origin Resource Sharing |
+| **python-dotenv** | 1.0.0 | Environment variable management |
+
+**Data Storage:**
+- JSON files for data persistence (workshop/demo purposes)
+- In production: Replace with PostgreSQL, MongoDB, or similar
+
+### Development Tools & Integrations
+
+- **GitHub Copilot** - AI-powered code assistance
+- **MCP Servers** - Model Context Protocol for extended capabilities
+- **Playwright** - End-to-end testing automation
+- **Docker** - Optional containerization (advanced features)
 
 ## 📁 Project Structure
 
 ```
-├── backend/                   # Python Flask Backend
-│   ├── app.py                # Main Flask application
-│   ├── requirements.txt      # Python dependencies
-│   ├── data/                 # JSON data files
-│   │   ├── nba-games.json
-│   │   ├── stadiums.json
-│   │   ├── player-info.json
-│   │   └── coaches.json
-│   └── README.md            # Backend documentation
-├── frontend/                 # Next.js Frontend
-│   ├── src/                  # Source code
-│   │   ├── app/              # Next.js 14 App Router
-│   │   │   ├── (dashboard)/  # Dashboard layout group
-│   │   │   │   ├── nba-scores/   # NBA game results
-│   │   │   │   ├── stadiums/     # Stadium information
-│   │   │   │   ├── optimization/ # Performance examples
-│   │   │   │   └── errors/       # Error handling examples
-│   │   │   └── layout.tsx    # Root layout
-│   │   ├── components/       # Reusable UI components
-│   │   │   └── ui/          # shadcn/ui components
-│   │   ├── lib/             # Utility functions
-│   │   └── hooks/           # Custom React hooks
-│   ├── public/              # Static assets
-│   ├── __tests__/           # Test files
-│   ├── package.json         # Node.js dependencies
-│   └── tsconfig.json        # TypeScript configuration
-├── .github/                 # GitHub configuration
-│   ├── copilot-instructions.md # Custom Copilot instructions
-│   ├── chatmodes/           # Custom chat modes
-│   └── prompts/             # Reusable prompt templates
-└── image/                   # Workshop assets and screenshots
+GitHubCopilotWorkshop/
+├── 📂 backend/                      # Python Flask API
+│   ├── 📄 app.py                   # Main Flask application with all routes
+│   ├── 📄 requirements.txt         # Python dependencies
+│   ├── 📄 README.md               # Backend-specific documentation
+│   └── 📂 data/                    # JSON data storage
+│       ├── nba-games.json         # NBA game results
+│       ├── stadiums.json          # Stadium information
+│       ├── player-info.json       # Player profiles and stats
+│       └── coaches.json           # Coach data
+│
+├── 📂 frontend/                     # Next.js 14 Application
+│   ├── 📂 src/
+│   │   ├── 📂 app/                 # Next.js 14 App Router
+│   │   │   ├── layout.tsx         # Root layout with providers
+│   │   │   ├── page.tsx           # Home page
+│   │   │   ├── globals.css        # Global styles
+│   │   │   └── 📂 (dashboard)/     # Dashboard route group
+│   │   │       ├── layout.tsx     # Dashboard layout with sidebar
+│   │   │       ├── page.tsx       # Dashboard home
+│   │   │       ├── 📂 nba-scores/  # NBA game results page
+│   │   │       ├── 📂 stadiums/    # Stadiums information page
+│   │   │       ├── 📂 players-info/ # Player profiles page
+│   │   │       ├── 📂 optimization/ # Performance demo page
+│   │   │       └── 📂 errors/       # Error handling examples
+│   │   │
+│   │   ├── 📂 components/          # React components
+│   │   │   ├── navbar.tsx         # Navigation bar
+│   │   │   ├── sidebar.tsx        # Sidebar navigation
+│   │   │   ├── navigation.tsx     # Navigation links
+│   │   │   ├── team-logo.tsx      # Team logo component
+│   │   │   └── 📂 ui/              # shadcn/ui components
+│   │   │       ├── button.tsx
+│   │   │       ├── card.tsx
+│   │   │       ├── alert.tsx
+│   │   │       └── ... (20+ components)
+│   │   │
+│   │   ├── 📂 hooks/               # Custom React hooks
+│   │   │   ├── use-mobile.tsx     # Mobile detection
+│   │   │   └── use-toast.ts       # Toast notifications
+│   │   │
+│   │   ├── 📂 lib/                 # Utility functions
+│   │   │   └── utils.ts           # Common utilities (cn, etc.)
+│   │   │
+│   │   └── 📂 util/                # Additional utilities
+│   │       ├── calculator.js      # Sample util for testing
+│   │       └── calculator.test.js # Unit tests
+│   │
+│   ├── 📂 __tests__/               # Test suites
+│   │   └── Home.test.tsx          # Home page tests
+│   │
+│   ├── 📂 public/                  # Static assets
+│   ├── 📄 package.json            # Node.js dependencies
+│   ├── 📄 tsconfig.json           # TypeScript configuration
+│   ├── 📄 tailwind.config.ts      # Tailwind CSS config
+│   ├── 📄 next.config.js          # Next.js configuration
+│   ├── 📄 jest.config.ts          # Jest testing config
+│   └── 📄 .env.local              # Environment variables (create this)
+│
+├── 📂 .github/                     # GitHub configuration
+│   ├── 📄 copilot-instructions.md # Custom Copilot instructions
+│   ├── 📂 prompts/                 # Reusable prompt templates
+│   │   ├── api-security.prompt.md
+│   │   ├── testing-strategy.prompt.md
+│   │   └── readme-blueprint-generator.prompt.md
+│   ├── 📂 chatmodes/               # Custom chat mode definitions
+│   │   └── reviewer.chatmode.md
+│   ├── 📂 skills/                  # Agent skills
+│   │   └── webapp-testing/
+│   │       └── SKILL.md
+│   └── 📂 agents/                  # Custom agent definitions
+│       ├── doc-updater.agent.md
+│       └── plan.agent.md
+│
+├── 📂 image/                       # Workshop screenshots and assets
+└── 📄 README.md                   # This file
 ```
+
+### Key Directory Explanations
+
+**Frontend Structure:**
+- `app/` - Next.js 14 App Router pages and layouts
+- `(dashboard)/` - Route group for dashboard pages (shared layout)
+- `components/` - Reusable React components
+- `components/ui/` - shadcn/ui component library
+- `hooks/` - Custom React hooks for shared logic
+- `lib/` - Utility functions and helpers
+
+**Backend Structure:**
+- `app.py` - Single-file Flask application with all API routes
+- `data/` - JSON files serving as database (for workshop simplicity)
+
+**GitHub Copilot Configuration:**
+- `copilot-instructions.md` - Custom role prompting and guidelines
+- `prompts/` - Reusable prompt templates for common tasks
+- `chatmodes/` - Specialized AI assistant configurations
+- `skills/` - Agent skills for automated workflows
 
 ## 🔧 Development Scripts
 
