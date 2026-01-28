@@ -289,6 +289,32 @@ def delete_coach(coach_id):
         logger.error(f'Error deleting coach: {str(e)}')
         return jsonify({'error': 'Failed to delete coach'}), 500
 
+# Teams API
+@app.route('/api/teams', methods=['GET'])
+def get_teams():
+    """
+    Get all NBA teams with their name, city, and conference.
+    
+    Returns:
+        JSON array of team objects containing id, name, city, and conference
+        Returns 200 on success, 404 if file not found, or 500 on server error
+    """
+    try:
+        teams = load_json_file('teams.json')
+        if teams is None:
+            return jsonify({'error': 'Failed to load teams data'}), 500
+        
+        return jsonify(teams), 200
+    except FileNotFoundError as e:
+        logger.error(f'Teams data file not found: {str(e)}')
+        return jsonify({'error': 'Teams data file not found'}), 404
+    except ValueError as e:
+        logger.error(f'Invalid teams data format: {str(e)}')
+        return jsonify({'error': 'Invalid teams data format'}), 500
+    except Exception as e:
+        logger.error(f'Error serving teams data: {str(e)}')
+        return jsonify({'error': 'Failed to load teams data. Please try again later.'}), 500
+
 # Optimize endpoint - optimized for performance
 @app.route('/api/optimize', methods=['GET'])
 def optimize():
