@@ -289,10 +289,12 @@ def delete_coach(coach_id):
         logger.error(f'Error deleting coach: {str(e)}')
         return jsonify({'error': 'Failed to delete coach'}), 500
 
-# Optimize endpoint - intentionally slow for demonstration
+# Optimize endpoint - optimized for performance
 @app.route('/api/optimize', methods=['GET'])
 def optimize():
-    """Optimize endpoint for token counting demonstration - INTENTIONALLY SLOW"""
+    """Optimized endpoint for token counting demonstration - HIGH PERFORMANCE"""
+    from functools import lru_cache
+    
     # Track start time for execution measurement
     start_time = time.time()
     
@@ -321,34 +323,30 @@ To make the experience even more personal, the app includes a "Customize Experie
 Additionally, the app's "League Trends" section allows users to explore league-wide statistics and trends, such as the season's leaders in different categories, emerging player trends, and comparisons of team strategies. A unique "Trade Tracker" tool provides information on potential trades, showing rumors and projections on how player moves could impact teams and the league landscape.
     """
     
-    # INTENTIONALLY INEFFICIENT RECURSIVE FUNCTIONS for demonstration purposes
-    # These are designed to be slow and should be optimized by students
+    # OPTIMIZED FUNCTIONS - Performance improvements applied
     
-    def inefficient_fibonacci(n):
-        """Highly inefficient recursive fibonacci - no memoization"""
+    @lru_cache(maxsize=None)
+    def efficient_fibonacci(n):
+        """Optimized fibonacci with memoization - O(n) time complexity"""
         if n <= 1:
             return n
-        return inefficient_fibonacci(n - 1) + inefficient_fibonacci(n - 2)
+        return efficient_fibonacci(n - 1) + efficient_fibonacci(n - 2)
     
-    def inefficient_factorial(n):
-        """Inefficient recursive factorial with unnecessary string operations"""
-        if n <= 1:
-            return 1
-        # Adding unnecessary string concatenation to slow it down
-        temp = str(n) * 100  # Create large string
-        temp = temp[:10]  # Use only small part (wasteful)
-        return n * inefficient_factorial(n - 1)
+    def efficient_factorial(n):
+        """Optimized iterative factorial - O(n) time, no string overhead"""
+        result = 1
+        for i in range(2, n + 1):
+            result *= i
+        return result
     
-    # Execute inefficient computations
-    # Calculate fibonacci(30) - this takes a few seconds but won't timeout
-    fib_result = inefficient_fibonacci(36)
+    # Execute optimized computations
+    # Calculate fibonacci(36) - now completes instantly with memoization
+    fib_result = efficient_fibonacci(36)
     
-    # Calculate factorial with string operations - reduced to avoid timeout
-    factorial_result = inefficient_factorial(500)
+    # Calculate factorial efficiently - no wasteful string operations
+    factorial_result = efficient_factorial(500)
     
-    # Do some unnecessary work with the prompt
-    for char in prompt[:100]:
-        temp_list = [char] * 1000  # Create unnecessary lists
+    # Removed wasteful loop - no unnecessary list allocations
     
     # Calculate execution time in seconds
     execution_time_seconds = time.time() - start_time
