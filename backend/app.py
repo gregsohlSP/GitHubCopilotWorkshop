@@ -132,9 +132,8 @@ def get_player_info():
         return jsonify({'error': 'Failed to fetch player information'}), 500
 
 # Players API - Create player endpoint
-# TODO: This endpoint is intentionally broken for Task 1.7 workshop exercise
-# Students should use GitHub Copilot to identify and fix this issue
-@app.route('/api/player', methods=['POST'])  # INTENTIONAL ERROR: Wrong route name
+# Fixed: Changed route from /api/player to /api/players to match frontend expectations
+@app.route('/api/players', methods=['POST'])
 def create_player():
     """Create a new player"""
     try:
