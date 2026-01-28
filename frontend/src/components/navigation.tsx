@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { SettingsIcon, UsersIcon } from "lucide-react";
+import { SettingsIcon, UsersIcon, Building2 } from "lucide-react";
 import Link from "next/link";
 import { GoHome, GoHomeFill } from "react-icons/go";
 
@@ -20,6 +20,12 @@ const routes = [
     href: "/nba-scores",
     icon: CiBasketball,
     activeIcon: FaBasketball,
+  },
+  {
+    label: "Stadiums",
+    href: "/stadiums",
+    icon: Building2,
+    activeIcon: Building2,
   },
   {
     label: "Optimization",
